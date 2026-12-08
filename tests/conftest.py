@@ -28,7 +28,45 @@ CREATE TABLE public.researcher (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     name VARCHAR NOT NULL,
     lattes_id CHAR(16) NOT NULL UNIQUE,
-    graduation VARCHAR
+    lattes_10_id VARCHAR,
+    last_update TIMESTAMP WITHOUT TIME ZONE NOT NULL DEFAULT now(),
+    has_image BOOLEAN NOT NULL DEFAULT false,
+    citations VARCHAR,
+    orcid VARCHAR,
+    abstract TEXT,
+    abstract_en TEXT,
+    abstract_ai TEXT,
+    other_information VARCHAR,
+    city_id UUID,
+    country_id UUID,
+    qtt_publications INTEGER,
+    institution_id UUID,
+    graduate_program VARCHAR,
+    graduation VARCHAR,
+    status BOOLEAN NOT NULL DEFAULT true,
+    classification VARCHAR,
+    stars INTEGER NOT NULL DEFAULT 0,
+    update_abstract BOOLEAN,
+    docente BOOLEAN,
+    extra_field VARCHAR
+);
+
+CREATE TABLE public.country (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    name VARCHAR NOT NULL,
+    name_pt VARCHAR NOT NULL,
+    alpha_2_code VARCHAR,
+    alpha_3_code VARCHAR
+);
+
+CREATE TABLE public.periodical_magazine (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    name VARCHAR,
+    issn VARCHAR,
+    qualis VARCHAR,
+    jcr VARCHAR,
+    jcr_link VARCHAR,
+    reference_period VARCHAR
 );
 
 CREATE TABLE public.researcher_professional_experience (
@@ -45,6 +83,108 @@ CREATE TABLE public.researcher_professional_experience (
     workload_hours_weekly INTEGER,
     exclusive_dedication BOOLEAN,
     additional_info TEXT
+);
+
+CREATE TABLE public.guidance (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    researcher_id UUID NOT NULL
+        REFERENCES public.researcher(id) ON DELETE CASCADE,
+    title VARCHAR,
+    nature VARCHAR,
+    oriented VARCHAR,
+    type VARCHAR,
+    status VARCHAR,
+    year INTEGER,
+    is_new BOOLEAN DEFAULT true,
+    stars INTEGER DEFAULT 0,
+    sequence_code INTEGER NOT NULL
+);
+
+CREATE TABLE public.research_report (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    researcher_id UUID NOT NULL
+        REFERENCES public.researcher(id) ON DELETE CASCADE,
+    title VARCHAR,
+    project_name VARCHAR,
+    financing_institutionc VARCHAR,
+    year INTEGER,
+    is_new BOOLEAN DEFAULT true,
+    stars INTEGER DEFAULT 0,
+    sequence_code INTEGER NOT NULL
+);
+
+CREATE TABLE public.bibliographic_production (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    title VARCHAR NOT NULL,
+    type VARCHAR NOT NULL,
+    title_en VARCHAR,
+    doi VARCHAR,
+    nature VARCHAR,
+    year VARCHAR,
+    country_id UUID REFERENCES public.country(id),
+    language VARCHAR,
+    means_divulgation VARCHAR,
+    homepage VARCHAR,
+    relevance BOOLEAN NOT NULL DEFAULT false,
+    has_image BOOLEAN NOT NULL DEFAULT false,
+    scientific_divulgation BOOLEAN,
+    researcher_id UUID NOT NULL
+        REFERENCES public.researcher(id) ON DELETE CASCADE,
+    authors VARCHAR,
+    year_ INTEGER,
+    is_new BOOLEAN,
+    sequence_code INTEGER NOT NULL
+);
+
+CREATE TABLE public.bibliographic_production_article (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    bibliographic_production_id UUID NOT NULL
+        REFERENCES public.bibliographic_production(id) ON DELETE CASCADE,
+    periodical_magazine_id UUID REFERENCES public.periodical_magazine(id),
+    volume VARCHAR,
+    fascicle VARCHAR,
+    series VARCHAR,
+    start_page VARCHAR,
+    end_page VARCHAR,
+    place_publication VARCHAR,
+    periodical_magazine_name VARCHAR,
+    issn VARCHAR,
+    qualis VARCHAR,
+    jcr VARCHAR,
+    jcr_link VARCHAR,
+    stars INTEGER,
+    quadrennial VARCHAR
+);
+
+CREATE TABLE public.bibliographic_production_book (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    bibliographic_production_id UUID NOT NULL
+        REFERENCES public.bibliographic_production(id) ON DELETE CASCADE,
+    isbn VARCHAR,
+    qtt_volume VARCHAR,
+    qtt_pages VARCHAR,
+    num_edition_revision VARCHAR,
+    num_series VARCHAR,
+    publishing_company VARCHAR,
+    publishing_company_city VARCHAR,
+    stars INTEGER
+);
+
+CREATE TABLE public.bibliographic_production_book_chapter (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    bibliographic_production_id UUID NOT NULL
+        REFERENCES public.bibliographic_production(id) ON DELETE CASCADE,
+    book_title VARCHAR,
+    isbn VARCHAR,
+    start_page VARCHAR,
+    end_page VARCHAR,
+    qtt_volume VARCHAR,
+    organizers VARCHAR,
+    num_edition_revision VARCHAR,
+    num_series VARCHAR,
+    publishing_company VARCHAR,
+    publishing_company_city VARCHAR,
+    stars INTEGER
 );
 """
 
