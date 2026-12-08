@@ -28,7 +28,7 @@
       <attributes_hac/>
     </action>
     <action>
-      <filename>${PROJECT_HOME}/pipelines/ProductionData/ImportArtisticProduction.hpl</filename>
+      <filename>${PROJECT_HOME}/legacy/pipelines/ProductionData/ImportArtisticProduction.hpl</filename>
       <params_from_previous>N</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <clear_rows>N</clear_rows>
@@ -54,7 +54,7 @@
       <attributes_hac/>
     </action>
     <action>
-      <filename>${PROJECT_HOME}/pipelines/ProductionData/ImportTechnologicalProduct.hpl</filename>
+      <filename>${PROJECT_HOME}/legacy/pipelines/ProductionData/ImportTechnologicalProduct.hpl</filename>
       <params_from_previous>N</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <clear_rows>N</clear_rows>
@@ -80,7 +80,7 @@
       <attributes_hac/>
     </action>
     <action>
-      <filename>${PROJECT_HOME}/pipelines/ProductionData/ImportDidacticMaterial.hpl</filename>
+      <filename>${PROJECT_HOME}/legacy/pipelines/ProductionData/ImportDidacticMaterial.hpl</filename>
       <params_from_previous>N</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <clear_rows>N</clear_rows>
@@ -106,7 +106,7 @@
       <attributes_hac/>
     </action>
     <action>
-      <filename>${PROJECT_HOME}/pipelines/ProductionData/ImportAvisoryActivity.hpl</filename>
+      <filename>${PROJECT_HOME}/legacy/pipelines/ProductionData/ImportAvisoryActivity.hpl</filename>
       <params_from_previous>N</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <clear_rows>N</clear_rows>
@@ -132,7 +132,7 @@
       <attributes_hac/>
     </action>
     <action>
-      <filename>${PROJECT_HOME}/pipelines/ProductionData/ImportProcessTechnique.hpl</filename>
+      <filename>${PROJECT_HOME}/legacy/pipelines/ProductionData/ImportProcessTechnique.hpl</filename>
       <params_from_previous>N</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <clear_rows>N</clear_rows>
@@ -158,7 +158,7 @@
       <attributes_hac/>
     </action>
     <action>
-      <filename>${PROJECT_HOME}/pipelines/ProductionData/ImportMockup.hpl</filename>
+      <filename>${PROJECT_HOME}/legacy/pipelines/ProductionData/ImportMockup.hpl</filename>
       <params_from_previous>N</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <clear_rows>N</clear_rows>
@@ -184,7 +184,7 @@
       <attributes_hac/>
     </action>
     <action>
-      <filename>${PROJECT_HOME}/pipelines/ProductionData/ImportPublishing.hpl</filename>
+      <filename>${PROJECT_HOME}/legacy/pipelines/ProductionData/ImportPublishing.hpl</filename>
       <params_from_previous>N</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <clear_rows>N</clear_rows>
@@ -210,7 +210,7 @@
       <attributes_hac/>
     </action>
     <action>
-      <filename>${PROJECT_HOME}/pipelines/ProductionData/ImportLetterMapSimilar.hpl</filename>
+      <filename>${PROJECT_HOME}/legacy/pipelines/ProductionData/ImportLetterMapSimilar.hpl</filename>
       <params_from_previous>N</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <clear_rows>N</clear_rows>
@@ -236,7 +236,7 @@
       <attributes_hac/>
     </action>
     <action>
-      <filename>${PROJECT_HOME}/pipelines/ProductionData/ImportIndustrialDesign.hpl</filename>
+      <filename>${PROJECT_HOME}/legacy/pipelines/ProductionData/ImportIndustrialDesign.hpl</filename>
       <params_from_previous>N</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <clear_rows>N</clear_rows>
@@ -262,7 +262,7 @@
       <attributes_hac/>
     </action>
     <action>
-      <filename>${PROJECT_HOME}/pipelines/ProductionData/ImportRegisteredcultivar.hpl</filename>
+      <filename>${PROJECT_HOME}/legacy/pipelines/ProductionData/ImportRegisteredcultivar.hpl</filename>
       <params_from_previous>N</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <clear_rows>N</clear_rows>
@@ -288,7 +288,7 @@
       <attributes_hac/>
     </action>
     <action>
-      <filename>${PROJECT_HOME}/pipelines/ProductionData/ImportShortCourseTaught.hpl</filename>
+      <filename>${PROJECT_HOME}/legacy/pipelines/ProductionData/ImportShortCourseTaught.hpl</filename>
       <params_from_previous>N</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <clear_rows>N</clear_rows>
@@ -314,7 +314,7 @@
       <attributes_hac/>
     </action>
     <action>
-      <filename>${PROJECT_HOME}/pipelines/ProductionData/ImportRadioOrTvProgram.hpl</filename>
+      <filename>${PROJECT_HOME}/legacy/pipelines/ProductionData/ImportRadioOrTvProgram.hpl</filename>
       <params_from_previous>N</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <clear_rows>N</clear_rows>
@@ -340,7 +340,7 @@
       <attributes_hac/>
     </action>
     <action>
-      <filename>${PROJECT_HOME}/pipelines/ProductionData/ImportSocialMediaWebsiteBlog.hpl</filename>
+      <filename>${PROJECT_HOME}/legacy/pipelines/ProductionData/ImportSocialMediaWebsiteBlog.hpl</filename>
       <params_from_previous>N</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <clear_rows>N</clear_rows>
@@ -366,7 +366,7 @@
       <attributes_hac/>
     </action>
     <action>
-      <filename>${PROJECT_HOME}/pipelines/ProductionData/ImportOtherTechnicalProduction.hpl</filename>
+      <filename>${PROJECT_HOME}/legacy/pipelines/ProductionData/ImportOtherTechnicalProduction.hpl</filename>
       <params_from_previous>N</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <clear_rows>N</clear_rows>
@@ -392,7 +392,7 @@
       <attributes_hac/>
     </action>
     <action>
-      <filename>${PROJECT_HOME}/pipelines/ProductionData/ImportResearchProjectProduction.hpl</filename>
+      <filename>${PROJECT_HOME}/legacy/pipelines/ProductionData/ImportResearchProjectProduction.hpl</filename>
       <params_from_previous>N</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <clear_rows>N</clear_rows>

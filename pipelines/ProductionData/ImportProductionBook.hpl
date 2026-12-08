@@ -1,17 +1,17 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <pipeline>
   <info>
-    <pipeline_version/>
+    <pipeline_version />
     <capture_transform_performance>N</capture_transform_performance>
     <transform_performance_capturing_delay>1000</transform_performance_capturing_delay>
     <transform_performance_capturing_size_limit>100</transform_performance_capturing_size_limit>
     <pipeline_type>Normal</pipeline_type>
     <pipeline_status>0</pipeline_status>
-    <parameters/>
+    <parameters />
     <name>ImportProductionBook</name>
     <name_sync_with_filename>Y</name_sync_with_filename>
-    <description/>
-    <extended_description/>
+    <description />
+    <extended_description />
     <created_user>-</created_user>
     <modified_user>-</modified_user>
     <created_date>2023/04/26 11:37:03.190</created_date>
@@ -26,12 +26,12 @@
       <xloc>912</xloc>
       <yloc>352</yloc>
     </GUI>
-    <description/>
+    <description />
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
-    <attributes/>
+    <attributes />
   </transform>
   <transform>
     <type>FilterRows</type>
@@ -42,7 +42,7 @@
         <operator>-</operator>
         <leftvalue>bibliographic_production_id_BPB</leftvalue>
         <function>IS NULL</function>
-        <conditions/>
+        <conditions />
       </condition>
     </compare>
     <send_true_to>Select imput table</send_true_to>
@@ -53,12 +53,12 @@
       <xloc>912</xloc>
       <yloc>208</yloc>
     </GUI>
-    <description/>
+    <description />
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
-    <attributes/>
+    <attributes />
   </transform>
   <transform>
     <type>RowsFromResult</type>
@@ -77,12 +77,12 @@
       <xloc>368</xloc>
       <yloc>656</yloc>
     </GUI>
-    <description/>
+    <description />
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
-    <attributes/>
+    <attributes />
   </transform>
   <transform>
     <type>TableOutput</type>
@@ -147,12 +147,12 @@
       <xloc>1296</xloc>
       <yloc>208</yloc>
     </GUI>
-    <description/>
+    <description />
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
-    <attributes/>
+    <attributes />
   </transform>
   <transform>
     <type>MergeJoin</type>
@@ -162,12 +162,12 @@
     <transform2>Sort rows</transform2>
     <keys_1>
       <key>TITULO-DO-LIVRO</key>
-      <key>NOME-COMPLETO</key>
+      <key>NUMERO-IDENTIFICADOR</key>
       <key>SEQUENCIA-PRODUCAO</key>
     </keys_1>
     <keys_2>
       <key>title</key>
-      <key>name</key>
+      <key>lattes_id</key>
       <key>sequence_code</key>
     </keys_2>
     <distribute>Y</distribute>
@@ -176,12 +176,12 @@
       <xloc>544</xloc>
       <yloc>208</yloc>
     </GUI>
-    <description/>
+    <description />
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
-    <attributes/>
+    <attributes />
   </transform>
   <transform>
     <type>MergeJoin</type>
@@ -201,27 +201,27 @@
       <xloc>784</xloc>
       <yloc>208</yloc>
     </GUI>
-    <description/>
+    <description />
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
-    <attributes/>
+    <attributes />
   </transform>
   <transform>
     <type>getXMLData</type>
     <name>Read XML Book </name>
     <file>
       <name>${PROJECT_HOME}/datasets/lattes_xml/curriculos_xml/Teste/00131639579.xml</name>
-      <filemask/>
-      <exclude_filemask/>
+      <filemask />
+      <exclude_filemask />
       <file_required>N</file_required>
       <include_subfolders>N</include_subfolders>
     </file>
     <include>N</include>
-    <include_field/>
+    <include_field />
     <rownum>N</rownum>
-    <rownum_field/>
+    <rownum_field />
     <limit>0</limit>
     <loopxpath>/CURRICULO-VITAE/PRODUCAO-BIBLIOGRAFICA/LIVROS-E-CAPITULOS/LIVROS-PUBLICADOS-OU-ORGANIZADOS/LIVRO-PUBLICADO-OU-ORGANIZADO</loopxpath>
     <fields>
@@ -230,14 +230,14 @@
         <xPath>DADOS-BASICOS-DO-LIVRO/@TITULO-DO-LIVRO</xPath>
         <type>String</type>
         <length>-1</length>
-        <format/>
+        <format />
         <trim_type>none</trim_type>
         <element_type>Node</element_type>
         <result_type>valueof</result_type>
         <precision>-1</precision>
-        <currency/>
-        <decimal/>
-        <group/>
+        <currency />
+        <decimal />
+        <group />
         <repeat>N</repeat>
       </field>
       <field>
@@ -245,14 +245,14 @@
         <xPath>DADOS-BASICOS-DO-LIVRO/@ANO</xPath>
         <type>String</type>
         <length>-1</length>
-        <format/>
+        <format />
         <trim_type>none</trim_type>
         <element_type>Node</element_type>
         <result_type>valueof</result_type>
         <precision>-1</precision>
-        <currency/>
-        <decimal/>
-        <group/>
+        <currency />
+        <decimal />
+        <group />
         <repeat>N</repeat>
       </field>
       <field>
@@ -260,14 +260,14 @@
         <xPath>DADOS-BASICOS-DO-LIVRO/@IDIOMA</xPath>
         <type>String</type>
         <length>-1</length>
-        <format/>
+        <format />
         <trim_type>none</trim_type>
         <element_type>Node</element_type>
         <result_type>valueof</result_type>
         <precision>-1</precision>
-        <currency/>
-        <decimal/>
-        <group/>
+        <currency />
+        <decimal />
+        <group />
         <repeat>N</repeat>
       </field>
       <field>
@@ -275,14 +275,14 @@
         <xPath>DADOS-BASICOS-DO-LIVRO/@MEIO-DE-DIVULGACAO</xPath>
         <type>String</type>
         <length>-1</length>
-        <format/>
+        <format />
         <trim_type>none</trim_type>
         <element_type>Node</element_type>
         <result_type>valueof</result_type>
         <precision>-1</precision>
-        <currency/>
-        <decimal/>
-        <group/>
+        <currency />
+        <decimal />
+        <group />
         <repeat>N</repeat>
       </field>
       <field>
@@ -290,14 +290,14 @@
         <xPath>DADOS-BASICOS-DO-LIVRO/@FLAG-RELEVANCIA</xPath>
         <type>String</type>
         <length>-1</length>
-        <format/>
+        <format />
         <trim_type>none</trim_type>
         <element_type>Node</element_type>
         <result_type>valueof</result_type>
         <precision>-1</precision>
-        <currency/>
-        <decimal/>
-        <group/>
+        <currency />
+        <decimal />
+        <group />
         <repeat>N</repeat>
       </field>
       <field>
@@ -305,14 +305,14 @@
         <xPath>DADOS-BASICOS-DO-LIVRO/@FLAG-DIVULGACAO-CIENTIFICA</xPath>
         <type>String</type>
         <length>-1</length>
-        <format/>
+        <format />
         <trim_type>none</trim_type>
         <element_type>Node</element_type>
         <result_type>valueof</result_type>
         <precision>-1</precision>
-        <currency/>
-        <decimal/>
-        <group/>
+        <currency />
+        <decimal />
+        <group />
         <repeat>N</repeat>
       </field>
       <field>
@@ -320,14 +320,14 @@
         <xPath>DADOS-BASICOS-DO-LIVRO/@NATUREZA</xPath>
         <type>String</type>
         <length>-1</length>
-        <format/>
+        <format />
         <trim_type>none</trim_type>
         <element_type>Node</element_type>
         <result_type>valueof</result_type>
         <precision>-1</precision>
-        <currency/>
-        <decimal/>
-        <group/>
+        <currency />
+        <decimal />
+        <group />
         <repeat>N</repeat>
       </field>
       <field>
@@ -335,14 +335,14 @@
         <xPath>DADOS-BASICOS-DO-LIVRO/@HOME-PAGE-DO-LIVRO</xPath>
         <type>None</type>
         <length>-1</length>
-        <format/>
+        <format />
         <trim_type>none</trim_type>
         <element_type>Node</element_type>
         <result_type>valueof</result_type>
         <precision>-1</precision>
-        <currency/>
-        <decimal/>
-        <group/>
+        <currency />
+        <decimal />
+        <group />
         <repeat>N</repeat>
       </field>
       <field>
@@ -350,14 +350,14 @@
         <xPath>DADOS-BASICOS-DO-LIVRO/@TITULO-DO-LIVRO-INGLES</xPath>
         <type>None</type>
         <length>-1</length>
-        <format/>
+        <format />
         <trim_type>none</trim_type>
         <element_type>Node</element_type>
         <result_type>valueof</result_type>
         <precision>-1</precision>
-        <currency/>
-        <decimal/>
-        <group/>
+        <currency />
+        <decimal />
+        <group />
         <repeat>N</repeat>
       </field>
       <field>
@@ -365,14 +365,14 @@
         <xPath>DADOS-BASICOS-DO-LIVRO/@PAIS-DE-PUBLICACAO</xPath>
         <type>None</type>
         <length>-1</length>
-        <format/>
+        <format />
         <trim_type>none</trim_type>
         <element_type>Node</element_type>
         <result_type>valueof</result_type>
         <precision>-1</precision>
-        <currency/>
-        <decimal/>
-        <group/>
+        <currency />
+        <decimal />
+        <group />
         <repeat>N</repeat>
       </field>
       <field>
@@ -380,14 +380,14 @@
         <xPath>DETALHAMENTO-DO-LIVRO/@NUMERO-DE-VOLUMES</xPath>
         <type>None</type>
         <length>-1</length>
-        <format/>
+        <format />
         <trim_type>none</trim_type>
         <element_type>Node</element_type>
         <result_type>valueof</result_type>
         <precision>-1</precision>
-        <currency/>
-        <decimal/>
-        <group/>
+        <currency />
+        <decimal />
+        <group />
         <repeat>N</repeat>
       </field>
       <field>
@@ -395,14 +395,14 @@
         <xPath>DETALHAMENTO-DO-LIVRO/@NUMERO-DE-PAGINAS</xPath>
         <type>None</type>
         <length>-1</length>
-        <format/>
+        <format />
         <trim_type>none</trim_type>
         <element_type>Node</element_type>
         <result_type>valueof</result_type>
         <precision>-1</precision>
-        <currency/>
-        <decimal/>
-        <group/>
+        <currency />
+        <decimal />
+        <group />
         <repeat>N</repeat>
       </field>
       <field>
@@ -410,14 +410,14 @@
         <xPath>DETALHAMENTO-DO-LIVRO/@ISBN</xPath>
         <type>None</type>
         <length>-1</length>
-        <format/>
+        <format />
         <trim_type>none</trim_type>
         <element_type>Node</element_type>
         <result_type>valueof</result_type>
         <precision>-1</precision>
-        <currency/>
-        <decimal/>
-        <group/>
+        <currency />
+        <decimal />
+        <group />
         <repeat>N</repeat>
       </field>
       <field>
@@ -425,14 +425,14 @@
         <xPath>DETALHAMENTO-DO-LIVRO/@NUMERO-DA-EDICAO-REVISAO</xPath>
         <type>None</type>
         <length>-1</length>
-        <format/>
+        <format />
         <trim_type>none</trim_type>
         <element_type>Node</element_type>
         <result_type>valueof</result_type>
         <precision>-1</precision>
-        <currency/>
-        <decimal/>
-        <group/>
+        <currency />
+        <decimal />
+        <group />
         <repeat>N</repeat>
       </field>
       <field>
@@ -440,14 +440,14 @@
         <xPath>DETALHAMENTO-DO-LIVRO/@CIDADE-DA-EDITORA</xPath>
         <type>None</type>
         <length>-1</length>
-        <format/>
+        <format />
         <trim_type>none</trim_type>
         <element_type>Node</element_type>
         <result_type>valueof</result_type>
         <precision>-1</precision>
-        <currency/>
-        <decimal/>
-        <group/>
+        <currency />
+        <decimal />
+        <group />
         <repeat>N</repeat>
       </field>
       <field>
@@ -455,14 +455,14 @@
         <xPath>DETALHAMENTO-DO-LIVRO/@NOME-DA-EDITORA</xPath>
         <type>None</type>
         <length>-1</length>
-        <format/>
+        <format />
         <trim_type>none</trim_type>
         <element_type>Node</element_type>
         <result_type>valueof</result_type>
         <precision>-1</precision>
-        <currency/>
-        <decimal/>
-        <group/>
+        <currency />
+        <decimal />
+        <group />
         <repeat>N</repeat>
       </field>
       <field>
@@ -470,14 +470,14 @@
         <xPath>DETALHAMENTO-DO-LIVRO/@SERIES</xPath>
         <type>None</type>
         <length>-1</length>
-        <format/>
+        <format />
         <trim_type>none</trim_type>
         <element_type>Node</element_type>
         <result_type>valueof</result_type>
         <precision>-1</precision>
-        <currency/>
-        <decimal/>
-        <group/>
+        <currency />
+        <decimal />
+        <group />
         <repeat>N</repeat>
       </field>
       <field>
@@ -485,14 +485,14 @@
         <xPath>/CURRICULO-VITAE/DADOS-GERAIS/@NOME-COMPLETO</xPath>
         <type>None</type>
         <length>-1</length>
-        <format/>
+        <format />
         <trim_type>none</trim_type>
         <element_type>Node</element_type>
         <result_type>valueof</result_type>
         <precision>-1</precision>
-        <currency/>
-        <decimal/>
-        <group/>
+        <currency />
+        <decimal />
+        <group />
         <repeat>N</repeat>
       </field>
       <field>
@@ -505,9 +505,24 @@
         <element_type>Node</element_type>
         <result_type>valueof</result_type>
         <precision>-1</precision>
-        <currency/>
-        <decimal/>
-        <group/>
+        <currency />
+        <decimal />
+        <group />
+        <repeat>N</repeat>
+      </field>
+      <field>
+        <name>NUMERO-IDENTIFICADOR</name>
+        <xPath>/CURRICULO-VITAE/@NUMERO-IDENTIFICADOR</xPath>
+        <element_type>node</element_type>
+        <result_type>valueof</result_type>
+        <type>String</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>both</trim_type>
         <repeat>N</repeat>
       </field>
     </fields>
@@ -523,42 +538,42 @@
     <doNotFailIfNoFile>Y</doNotFailIfNoFile>
     <ignorecomments>N</ignorecomments>
     <readurl>N</readurl>
-    <prunePath/>
-    <shortFileFieldName/>
-    <pathFieldName/>
-    <hiddenFieldName/>
-    <lastModificationTimeFieldName/>
-    <uriNameFieldName/>
-    <rootUriNameFieldName/>
-    <extensionFieldName/>
-    <sizeFieldName/>
+    <prunePath />
+    <shortFileFieldName />
+    <pathFieldName />
+    <hiddenFieldName />
+    <lastModificationTimeFieldName />
+    <uriNameFieldName />
+    <rootUriNameFieldName />
+    <extensionFieldName />
+    <sizeFieldName />
     <distribute>Y</distribute>
     <copies>4</copies>
     <GUI>
       <xloc>368</xloc>
       <yloc>544</yloc>
     </GUI>
-    <description/>
+    <description />
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
-    <attributes/>
+    <attributes />
   </transform>
   <transform>
     <type>getXMLData</type>
     <name>Read XML Book Test </name>
     <file>
       <name>${PROJECT_HOME}/datasets/lattes_xml/Teste/88185575568.xml</name>
-      <filemask/>
-      <exclude_filemask/>
+      <filemask />
+      <exclude_filemask />
       <file_required>N</file_required>
       <include_subfolders>N</include_subfolders>
     </file>
     <include>N</include>
-    <include_field/>
+    <include_field />
     <rownum>N</rownum>
-    <rownum_field/>
+    <rownum_field />
     <limit>0</limit>
     <loopxpath>/CURRICULO-VITAE/PRODUCAO-BIBLIOGRAFICA/LIVROS-E-CAPITULOS/LIVROS-PUBLICADOS-OU-ORGANIZADOS/LIVRO-PUBLICADO-OU-ORGANIZADO</loopxpath>
     <fields>
@@ -567,14 +582,14 @@
         <xPath>DADOS-BASICOS-DO-LIVRO/@TITULO-DO-LIVRO</xPath>
         <type>String</type>
         <length>-1</length>
-        <format/>
+        <format />
         <trim_type>none</trim_type>
         <element_type>node</element_type>
         <result_type>valueof</result_type>
         <precision>-1</precision>
-        <currency/>
-        <decimal/>
-        <group/>
+        <currency />
+        <decimal />
+        <group />
         <repeat>N</repeat>
       </field>
       <field>
@@ -582,14 +597,14 @@
         <xPath>DADOS-BASICOS-DO-LIVRO/@ANO</xPath>
         <type>String</type>
         <length>-1</length>
-        <format/>
+        <format />
         <trim_type>none</trim_type>
         <element_type>node</element_type>
         <result_type>valueof</result_type>
         <precision>-1</precision>
-        <currency/>
-        <decimal/>
-        <group/>
+        <currency />
+        <decimal />
+        <group />
         <repeat>N</repeat>
       </field>
       <field>
@@ -597,14 +612,14 @@
         <xPath>DADOS-BASICOS-DO-LIVRO/@IDIOMA</xPath>
         <type>String</type>
         <length>-1</length>
-        <format/>
+        <format />
         <trim_type>none</trim_type>
         <element_type>node</element_type>
         <result_type>valueof</result_type>
         <precision>-1</precision>
-        <currency/>
-        <decimal/>
-        <group/>
+        <currency />
+        <decimal />
+        <group />
         <repeat>N</repeat>
       </field>
       <field>
@@ -612,14 +627,14 @@
         <xPath>DADOS-BASICOS-DO-LIVRO/@MEIO-DE-DIVULGACAO</xPath>
         <type>String</type>
         <length>-1</length>
-        <format/>
+        <format />
         <trim_type>none</trim_type>
         <element_type>node</element_type>
         <result_type>valueof</result_type>
         <precision>-1</precision>
-        <currency/>
-        <decimal/>
-        <group/>
+        <currency />
+        <decimal />
+        <group />
         <repeat>N</repeat>
       </field>
       <field>
@@ -627,14 +642,14 @@
         <xPath>DADOS-BASICOS-DO-LIVRO/@FLAG-RELEVANCIA</xPath>
         <type>String</type>
         <length>-1</length>
-        <format/>
+        <format />
         <trim_type>none</trim_type>
         <element_type>node</element_type>
         <result_type>valueof</result_type>
         <precision>-1</precision>
-        <currency/>
-        <decimal/>
-        <group/>
+        <currency />
+        <decimal />
+        <group />
         <repeat>N</repeat>
       </field>
       <field>
@@ -642,14 +657,14 @@
         <xPath>DADOS-BASICOS-DO-LIVRO/@FLAG-DIVULGACAO-CIENTIFICA</xPath>
         <type>String</type>
         <length>-1</length>
-        <format/>
+        <format />
         <trim_type>none</trim_type>
         <element_type>node</element_type>
         <result_type>valueof</result_type>
         <precision>-1</precision>
-        <currency/>
-        <decimal/>
-        <group/>
+        <currency />
+        <decimal />
+        <group />
         <repeat>N</repeat>
       </field>
       <field>
@@ -657,14 +672,14 @@
         <xPath>DADOS-BASICOS-DO-LIVRO/@NATUREZA</xPath>
         <type>String</type>
         <length>-1</length>
-        <format/>
+        <format />
         <trim_type>none</trim_type>
         <element_type>node</element_type>
         <result_type>valueof</result_type>
         <precision>-1</precision>
-        <currency/>
-        <decimal/>
-        <group/>
+        <currency />
+        <decimal />
+        <group />
         <repeat>N</repeat>
       </field>
       <field>
@@ -672,14 +687,14 @@
         <xPath>DADOS-BASICOS-DO-LIVRO/@HOME-PAGE-DO-LIVRO</xPath>
         <type>None</type>
         <length>-1</length>
-        <format/>
+        <format />
         <trim_type>none</trim_type>
         <element_type>node</element_type>
         <result_type>valueof</result_type>
         <precision>-1</precision>
-        <currency/>
-        <decimal/>
-        <group/>
+        <currency />
+        <decimal />
+        <group />
         <repeat>N</repeat>
       </field>
       <field>
@@ -687,14 +702,14 @@
         <xPath>DADOS-BASICOS-DO-LIVRO/@TITULO-DO-LIVRO-INGLES</xPath>
         <type>None</type>
         <length>-1</length>
-        <format/>
+        <format />
         <trim_type>none</trim_type>
         <element_type>node</element_type>
         <result_type>valueof</result_type>
         <precision>-1</precision>
-        <currency/>
-        <decimal/>
-        <group/>
+        <currency />
+        <decimal />
+        <group />
         <repeat>N</repeat>
       </field>
       <field>
@@ -702,14 +717,14 @@
         <xPath>DADOS-BASICOS-DO-LIVRO/@PAIS-DE-PUBLICACAO</xPath>
         <type>None</type>
         <length>-1</length>
-        <format/>
+        <format />
         <trim_type>none</trim_type>
         <element_type>node</element_type>
         <result_type>valueof</result_type>
         <precision>-1</precision>
-        <currency/>
-        <decimal/>
-        <group/>
+        <currency />
+        <decimal />
+        <group />
         <repeat>N</repeat>
       </field>
       <field>
@@ -717,14 +732,14 @@
         <xPath>DETALHAMENTO-DO-LIVRO/@NUMERO-DE-VOLUMES</xPath>
         <type>None</type>
         <length>-1</length>
-        <format/>
+        <format />
         <trim_type>none</trim_type>
         <element_type>node</element_type>
         <result_type>valueof</result_type>
         <precision>-1</precision>
-        <currency/>
-        <decimal/>
-        <group/>
+        <currency />
+        <decimal />
+        <group />
         <repeat>N</repeat>
       </field>
       <field>
@@ -732,14 +747,14 @@
         <xPath>DETALHAMENTO-DO-LIVRO/@NUMERO-DE-PAGINAS</xPath>
         <type>None</type>
         <length>-1</length>
-        <format/>
+        <format />
         <trim_type>none</trim_type>
         <element_type>node</element_type>
         <result_type>valueof</result_type>
         <precision>-1</precision>
-        <currency/>
-        <decimal/>
-        <group/>
+        <currency />
+        <decimal />
+        <group />
         <repeat>N</repeat>
       </field>
       <field>
@@ -747,14 +762,14 @@
         <xPath>DETALHAMENTO-DO-LIVRO/@ISBN</xPath>
         <type>None</type>
         <length>-1</length>
-        <format/>
+        <format />
         <trim_type>none</trim_type>
         <element_type>node</element_type>
         <result_type>valueof</result_type>
         <precision>-1</precision>
-        <currency/>
-        <decimal/>
-        <group/>
+        <currency />
+        <decimal />
+        <group />
         <repeat>N</repeat>
       </field>
       <field>
@@ -762,14 +777,14 @@
         <xPath>DETALHAMENTO-DO-LIVRO/@NUMERO-DA-EDICAO-REVISAO</xPath>
         <type>None</type>
         <length>-1</length>
-        <format/>
+        <format />
         <trim_type>none</trim_type>
         <element_type>node</element_type>
         <result_type>valueof</result_type>
         <precision>-1</precision>
-        <currency/>
-        <decimal/>
-        <group/>
+        <currency />
+        <decimal />
+        <group />
         <repeat>N</repeat>
       </field>
       <field>
@@ -777,14 +792,14 @@
         <xPath>DETALHAMENTO-DO-LIVRO/@CIDADE-DA-EDITORA</xPath>
         <type>None</type>
         <length>-1</length>
-        <format/>
+        <format />
         <trim_type>none</trim_type>
         <element_type>node</element_type>
         <result_type>valueof</result_type>
         <precision>-1</precision>
-        <currency/>
-        <decimal/>
-        <group/>
+        <currency />
+        <decimal />
+        <group />
         <repeat>N</repeat>
       </field>
       <field>
@@ -792,14 +807,14 @@
         <xPath>DETALHAMENTO-DO-LIVRO/@NOME-DA-EDITORA</xPath>
         <type>None</type>
         <length>-1</length>
-        <format/>
+        <format />
         <trim_type>none</trim_type>
         <element_type>node</element_type>
         <result_type>valueof</result_type>
         <precision>-1</precision>
-        <currency/>
-        <decimal/>
-        <group/>
+        <currency />
+        <decimal />
+        <group />
         <repeat>N</repeat>
       </field>
       <field>
@@ -807,14 +822,14 @@
         <xPath>DETALHAMENTO-DO-LIVRO/@SERIES</xPath>
         <type>None</type>
         <length>-1</length>
-        <format/>
+        <format />
         <trim_type>none</trim_type>
         <element_type>node</element_type>
         <result_type>valueof</result_type>
         <precision>-1</precision>
-        <currency/>
-        <decimal/>
-        <group/>
+        <currency />
+        <decimal />
+        <group />
         <repeat>N</repeat>
       </field>
       <field>
@@ -822,19 +837,19 @@
         <xPath>/CURRICULO-VITAE/DADOS-GERAIS/@NOME-COMPLETO</xPath>
         <type>None</type>
         <length>-1</length>
-        <format/>
+        <format />
         <trim_type>none</trim_type>
         <element_type>node</element_type>
         <result_type>valueof</result_type>
         <precision>-1</precision>
-        <currency/>
-        <decimal/>
-        <group/>
+        <currency />
+        <decimal />
+        <group />
         <repeat>N</repeat>
       </field>
     </fields>
     <encoding>ISO-8859-1</encoding>
-    <XmlField/>
+    <XmlField />
     <IsInFields>N</IsInFields>
     <IsAFile>N</IsAFile>
     <addresultfile>N</addresultfile>
@@ -845,27 +860,27 @@
     <doNotFailIfNoFile>Y</doNotFailIfNoFile>
     <ignorecomments>N</ignorecomments>
     <readurl>N</readurl>
-    <prunePath/>
-    <shortFileFieldName/>
-    <pathFieldName/>
-    <hiddenFieldName/>
-    <lastModificationTimeFieldName/>
-    <uriNameFieldName/>
-    <rootUriNameFieldName/>
-    <extensionFieldName/>
-    <sizeFieldName/>
+    <prunePath />
+    <shortFileFieldName />
+    <pathFieldName />
+    <hiddenFieldName />
+    <lastModificationTimeFieldName />
+    <uriNameFieldName />
+    <rootUriNameFieldName />
+    <extensionFieldName />
+    <sizeFieldName />
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
       <xloc>544</xloc>
       <yloc>640</yloc>
     </GUI>
-    <description/>
+    <description />
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
-    <attributes/>
+    <attributes />
   </transform>
   <transform>
     <type>SelectValues</type>
@@ -927,12 +942,12 @@
       <xloc>1040</xloc>
       <yloc>208</yloc>
     </GUI>
-    <description/>
+    <description />
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
-    <attributes/>
+    <attributes />
   </transform>
   <transform>
     <type>SelectValues</type>
@@ -940,115 +955,120 @@
     <fields>
       <field>
         <name>TITULO-DO-LIVRO</name>
-        <rename/>
+        <rename />
         <length>-2</length>
         <precision>-2</precision>
       </field>
       <field>
         <name>ANO-DO-LIVRO</name>
-        <rename/>
+        <rename />
         <length>-2</length>
         <precision>-2</precision>
       </field>
       <field>
         <name>IDIOMA</name>
-        <rename/>
+        <rename />
         <length>-2</length>
         <precision>-2</precision>
       </field>
       <field>
         <name>MEIO-DE-DIVULGACAO</name>
-        <rename/>
+        <rename />
         <length>-2</length>
         <precision>-2</precision>
       </field>
       <field>
         <name>FLAG-RELEVANCIA</name>
-        <rename/>
+        <rename />
         <length>-2</length>
         <precision>-2</precision>
       </field>
       <field>
         <name>FLAG-DIVULGACAO-CIENTIFICA</name>
-        <rename/>
+        <rename />
         <length>-2</length>
         <precision>-2</precision>
       </field>
       <field>
         <name>NATUREZA</name>
-        <rename/>
+        <rename />
         <length>-2</length>
         <precision>-2</precision>
       </field>
       <field>
         <name>HOME-PAGE-DO-TRABALHO</name>
-        <rename/>
+        <rename />
         <length>-2</length>
         <precision>-2</precision>
       </field>
       <field>
         <name>TITULO-DO-LIVRO-INGLES</name>
-        <rename/>
+        <rename />
         <length>-2</length>
         <precision>-2</precision>
       </field>
       <field>
         <name>PAIS-DO-LIVRO</name>
-        <rename/>
+        <rename />
         <length>-2</length>
         <precision>-2</precision>
       </field>
       <field>
         <name>NUMERO-DE-VOLUMES</name>
-        <rename/>
+        <rename />
         <length>-2</length>
         <precision>-2</precision>
       </field>
       <field>
         <name>NUMERO-DE-PAGINAS</name>
-        <rename/>
+        <rename />
         <length>-2</length>
         <precision>-2</precision>
       </field>
       <field>
         <name>ISBN</name>
-        <rename/>
+        <rename />
         <length>-2</length>
         <precision>-2</precision>
       </field>
       <field>
         <name>NUMERO-DA-EDICAO-REVISAO</name>
-        <rename/>
+        <rename />
         <length>-2</length>
         <precision>-2</precision>
       </field>
       <field>
         <name>CIDADE-DA-EDITORA</name>
-        <rename/>
+        <rename />
         <length>-2</length>
         <precision>-2</precision>
       </field>
       <field>
         <name>NOME-DA-EDITORA</name>
-        <rename/>
+        <rename />
         <length>-2</length>
         <precision>-2</precision>
       </field>
       <field>
         <name>NUM-SERIES</name>
-        <rename/>
+        <rename />
         <length>-2</length>
         <precision>-2</precision>
       </field>
       <field>
         <name>NOME-COMPLETO</name>
-        <rename/>
+        <rename />
         <length>-2</length>
         <precision>-2</precision>
       </field>
       <field>
         <name>SEQUENCIA-PRODUCAO</name>
-        <rename/>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>NUMERO-IDENTIFICADOR</name>
         <length>-2</length>
         <precision>-2</precision>
       </field>
@@ -1060,12 +1080,12 @@
       <xloc>544</xloc>
       <yloc>544</yloc>
     </GUI>
-    <description/>
+    <description />
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
-    <attributes/>
+    <attributes />
   </transform>
   <transform>
     <type>SelectValues</type>
@@ -1079,25 +1099,25 @@
       </field>
       <field>
         <name>type</name>
-        <rename/>
+        <rename />
         <length>-2</length>
         <precision>-2</precision>
       </field>
       <field>
         <name>title</name>
-        <rename/>
+        <rename />
         <length>-2</length>
         <precision>-2</precision>
       </field>
       <field>
-        <name>name</name>
-        <rename/>
+        <name>lattes_id</name>
+        <rename />
         <length>-2</length>
         <precision>-2</precision>
       </field>
       <field>
         <name>sequence_code</name>
-        <rename/>
+        <rename />
         <length>-2</length>
         <precision>-2</precision>
       </field>
@@ -1109,12 +1129,12 @@
       <xloc>416</xloc>
       <yloc>96</yloc>
     </GUI>
-    <description/>
+    <description />
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
-    <attributes/>
+    <attributes />
   </transform>
   <transform>
     <type>SelectValues</type>
@@ -1134,12 +1154,12 @@
       <xloc>928</xloc>
       <yloc>16</yloc>
     </GUI>
-    <description/>
+    <description />
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
-    <attributes/>
+    <attributes />
   </transform>
   <transform>
     <type>SortRows</type>
@@ -1154,7 +1174,7 @@
         <presorted>N</presorted>
       </field>
       <field>
-        <name>NOME-COMPLETO</name>
+        <name>NUMERO-IDENTIFICADOR</name>
         <ascending>Y</ascending>
         <case_sensitive>N</case_sensitive>
         <collator_enabled>N</collator_enabled>
@@ -1173,22 +1193,22 @@
     <directory>${java.io.tmpdir}</directory>
     <sort_prefix>out</sort_prefix>
     <sort_size>1000000</sort_size>
-    <free_memory/>
+    <free_memory />
     <unique_rows>Y</unique_rows>
     <compress>N</compress>
-    <compress_variables/>
+    <compress_variables />
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
       <xloc>544</xloc>
       <yloc>304</yloc>
     </GUI>
-    <description/>
+    <description />
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
-    <attributes/>
+    <attributes />
   </transform>
   <transform>
     <type>SortRows</type>
@@ -1203,7 +1223,7 @@
         <presorted>N</presorted>
       </field>
       <field>
-        <name>name</name>
+        <name>lattes_id</name>
         <ascending>Y</ascending>
         <case_sensitive>N</case_sensitive>
         <collator_enabled>N</collator_enabled>
@@ -1222,22 +1242,22 @@
     <directory>${java.io.tmpdir}</directory>
     <sort_prefix>out</sort_prefix>
     <sort_size>1000000</sort_size>
-    <free_memory/>
-    <unique_rows>N</unique_rows>
+    <free_memory />
+    <unique_rows>Y</unique_rows>
     <compress>N</compress>
-    <compress_variables/>
+    <compress_variables />
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
       <xloc>544</xloc>
       <yloc>96</yloc>
     </GUI>
-    <description/>
+    <description />
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
-    <attributes/>
+    <attributes />
   </transform>
   <transform>
     <type>SortRows</type>
@@ -1255,7 +1275,7 @@
     <directory>${java.io.tmpdir}</directory>
     <sort_prefix>out</sort_prefix>
     <sort_size>1000000</sort_size>
-    <unique_rows>N</unique_rows>
+    <unique_rows>Y</unique_rows>
     <compress>N</compress>
     <distribute>Y</distribute>
     <copies>1</copies>
@@ -1263,12 +1283,12 @@
       <xloc>672</xloc>
       <yloc>208</yloc>
     </GUI>
-    <description/>
+    <description />
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
-    <attributes/>
+    <attributes />
   </transform>
   <transform>
     <type>SortRows</type>
@@ -1286,7 +1306,7 @@
     <directory>${java.io.tmpdir}</directory>
     <sort_prefix>out</sort_prefix>
     <sort_size>1000000</sort_size>
-    <unique_rows>N</unique_rows>
+    <unique_rows>Y</unique_rows>
     <compress>N</compress>
     <distribute>N</distribute>
     <copies>1</copies>
@@ -1294,12 +1314,12 @@
       <xloc>784</xloc>
       <yloc>16</yloc>
     </GUI>
-    <description/>
+    <description />
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
-    <attributes/>
+    <attributes />
   </transform>
   <transform>
     <type>StringOperations</type>
@@ -1307,7 +1327,7 @@
     <fields>
       <field>
         <in_stream_name>TITULO-DO-LIVRO</in_stream_name>
-        <out_stream_name/>
+        <out_stream_name />
         <trim_type>none</trim_type>
         <lower_upper>lower</lower_upper>
         <init_cap>yes</init_cap>
@@ -1315,12 +1335,12 @@
         <digits>none</digits>
         <remove_special_characters>none</remove_special_characters>
         <padding_type>none</padding_type>
-        <pad_len/>
-        <pad_char/>
+        <pad_len />
+        <pad_char />
       </field>
       <field>
         <in_stream_name>TITULO-DO-LIVRO-INGLES</in_stream_name>
-        <out_stream_name/>
+        <out_stream_name />
         <trim_type>none</trim_type>
         <lower_upper>lower</lower_upper>
         <init_cap>yes</init_cap>
@@ -1328,12 +1348,12 @@
         <digits>none</digits>
         <remove_special_characters>none</remove_special_characters>
         <padding_type>none</padding_type>
-        <pad_len/>
-        <pad_char/>
+        <pad_len />
+        <pad_char />
       </field>
       <field>
         <in_stream_name>NOME-COMPLETO</in_stream_name>
-        <out_stream_name/>
+        <out_stream_name />
         <trim_type>none</trim_type>
         <lower_upper>lower</lower_upper>
         <init_cap>yes</init_cap>
@@ -1341,8 +1361,8 @@
         <digits>none</digits>
         <remove_special_characters>none</remove_special_characters>
         <padding_type>none</padding_type>
-        <pad_len/>
-        <pad_char/>
+        <pad_len />
+        <pad_char />
       </field>
     </fields>
     <distribute>Y</distribute>
@@ -1351,37 +1371,38 @@
       <xloc>544</xloc>
       <yloc>416</yloc>
     </GUI>
-    <description/>
+    <description />
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
-    <attributes/>
+    <attributes />
   </transform>
   <transform>
     <type>TableInput</type>
     <name>Table bibliographic_production 2</name>
-    <sql>select  bp.id, bp.type, bp.title, r.name, sequence_code
-from bibliographic_production bp, researcher r 
-where bp.researcher_id = r.id and bp.type='BOOK'</sql>
+    <sql>select bp.id, bp.type, bp.title, r.lattes_id, sequence_code
+from bibliographic_production bp, researcher r
+where bp.researcher_id = r.id and bp.type='BOOK'
+</sql>
     <limit>0</limit>
     <execute_each_row>N</execute_each_row>
     <variables_active>N</variables_active>
     <connection>ApplicationDB</connection>
-    <lookup/>
-    <sql_from_file/>
+    <lookup />
+    <sql_from_file />
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
       <xloc>224</xloc>
       <yloc>96</yloc>
     </GUI>
-    <description/>
+    <description />
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
-    <attributes/>
+    <attributes />
   </transform>
   <transform>
     <type>TableInput</type>
@@ -1401,12 +1422,12 @@ FROM "public".bibliographic_production_book
       <xloc>1136</xloc>
       <yloc>16</yloc>
     </GUI>
-    <description/>
+    <description />
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
-    <attributes/>
+    <attributes />
   </transform>
   <transform>
     <type>GetFileNames</type>
@@ -1437,12 +1458,12 @@ FROM "public".bibliographic_production_book
       <xloc>368</xloc>
       <yloc>304</yloc>
     </GUI>
-    <description/>
+    <description />
     <partitioning>
       <method>none</method>
-      <schema_name/>
+      <schema_name />
     </partitioning>
-    <attributes/>
+    <attributes />
   </transform>
   <order>
     <hop>
@@ -1541,7 +1562,7 @@ FROM "public".bibliographic_production_book
       <enabled>Y</enabled>
     </hop>
   </order>
-  <notepads/>
-  <attributes/>
-  <transform_error_handling/>
+  <notepads />
+  <attributes />
+  <transform_error_handling />
 </pipeline>
