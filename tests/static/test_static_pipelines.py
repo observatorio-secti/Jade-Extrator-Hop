@@ -390,3 +390,213 @@ def test_import_academic_degree_static_contract():
         'ImportAcademicDegree.hpl deve estar registrada em '
         'ImportResearcherData.hwf'
     )
+
+    assert 'NUMERO-IDENTIFICADOR' in xml_fields, (
+        'Read XML graduation deve extrair NUMERO-IDENTIFICADOR'
+    )
+    table_res = transforms.get('Table researcher ')
+    assert table_res is not None
+    assert 'lattes_id' in (table_res.findtext('sql') or '').lower(), (
+        'Table researcher  deve selecionar lattes_id'
+    )
+    mj = transforms.get('Merge join researcher ')
+    assert mj is not None
+    k1 = [k.text for k in mj.findall('./keys_1/key') if k.text]
+    k2 = [k.text for k in mj.findall('./keys_2/key') if k.text]
+    assert k1 == ['lattes_id'], (
+        f'Merge join researcher  deve usar lattes_id, atual: {k1}'
+    )
+    assert k2 == ['NUMERO-IDENTIFICADOR'], (
+        f'Merge join researcher  deve usar NUMERO-IDENTIFICADOR, atual: {k2}'
+    )
+
+
+@pytest.mark.parametrize('hpl_path', HPL_PATHS, ids=_rel)
+def test_hpl_researcher_joins_use_lattes_id_not_name(hpl_path: Path):
+    """Proíbe junções por nome de pesquisador em MergeJoin ou TableInput."""
+    root = ET.parse(hpl_path).getroot()
+    transforms = {t.findtext('name'): t for t in root.findall('transform')}
+    active_edges = [
+        (h.findtext('from'), h.findtext('to'))
+        for h in root.findall('./order/hop')
+        if h.findtext('enabled') == 'Y'
+    ]
+    active_nodes = {u for u, v in active_edges} | {v for u, v in active_edges}
+
+    forbidden_keys = {
+        'researcher_name',
+        'researcher_ name',
+        'nome-completo',
+    }
+    for name, transform in transforms.items():
+        if name not in active_nodes:
+            continue
+        ttype = transform.findtext('type')
+        if ttype == 'MergeJoin':
+            k1 = [k.text for k in transform.findall('./keys_1/key') if k.text]
+            k2 = [k.text for k in transform.findall('./keys_2/key') if k.text]
+            lowered = {k.lower() for k in k1 + k2}
+            bad = lowered & forbidden_keys
+            assert not bad, (
+                f'{_rel(hpl_path)}: MergeJoin "{name}" ainda usa nome de '
+                f'pesquisador ({sorted(bad)}): {k1} <-> {k2}'
+            )
+            if 'name' in k1 or 'name' in k2:
+                t1_name = transform.findtext('transform1') or ''
+                t2_name = transform.findtext('transform2') or ''
+                joined = f'{name} {t1_name} {t2_name}'.lower()
+                if 'bp' in joined or 'researcher' in joined:
+                    pytest.fail(
+                        f'{_rel(hpl_path)}: MergeJoin "{name}" usa coluna '
+                        f'"name" para pesquisador/BP: {k1} <-> {k2}'
+                    )
+        elif ttype == 'TableInput':
+            sql = ' '.join((transform.findtext('sql') or '').split()).lower()
+            if 'bibliographic_production' in sql and 'r.name' in sql:
+                pytest.fail(
+                    f'{_rel(hpl_path)}: TableInput "{name}" seleciona '
+                    f'r.name em vez de r.lattes_id'
+                )
+
+
+def _assert_xml_has_lattes_id(transforms: dict[str, ET.Element]) -> None:
+    xml_readers = [
+        t for t in transforms.values() if t.findtext('type') == 'getXMLData'
+    ]
+    assert xml_readers, 'Pipeline deve possuir pelo menos 1 getXMLData'
+    for reader in xml_readers:
+        assert reader.findtext('encoding') == 'ISO-8859-1'
+        fields = {
+            f.findtext('name'): f for f in reader.findall('./fields/field')
+        }
+        assert 'NUMERO-IDENTIFICADOR' in fields, (
+            f'{reader.findtext("name")} deve extrair NUMERO-IDENTIFICADOR'
+        )
+        assert (
+            fields['NUMERO-IDENTIFICADOR'].findtext('xPath')
+            == '/CURRICULO-VITAE/@NUMERO-IDENTIFICADOR'
+        )
+
+
+def test_import_guidance_static_contract():
+    """Contrato estático da pipeline ImportGuidance."""
+    hpl_path = PROJECT_ROOT / 'pipelines/ProductionData/ImportGuidance.hpl'
+    root = ET.parse(hpl_path).getroot()
+    transforms = {t.findtext('name'): t for t in root.findall('transform')}
+    _assert_xml_has_lattes_id(transforms)
+    mj = transforms.get('Merge join researcher ')
+    assert mj is not None
+    assert [k.text for k in mj.findall('./keys_1/key') if k.text] == [
+        'lattes_id'
+    ]
+    assert [k.text for k in mj.findall('./keys_2/key') if k.text] == [
+        'NUMERO-IDENTIFICADOR'
+    ]
+
+
+def test_import_research_report_static_contract():
+    """Contrato estático da pipeline ImportResearchReport."""
+    hpl_path = (
+        PROJECT_ROOT / 'pipelines/ProductionData/ImportResearchReport.hpl'
+    )
+    root = ET.parse(hpl_path).getroot()
+    active = {
+        h.findtext('from')
+        for h in root.findall('./order/hop')
+        if h.findtext('enabled') == 'Y'
+    } | {
+        h.findtext('to')
+        for h in root.findall('./order/hop')
+        if h.findtext('enabled') == 'Y'
+    }
+    transforms = {
+        t.findtext('name'): t
+        for t in root.findall('transform')
+        if t.findtext('name') in active
+    }
+    _assert_xml_has_lattes_id(transforms)
+    mj = transforms.get('Merge join Researcher_name')
+    assert mj is not None
+    assert [k.text for k in mj.findall('./keys_1/key') if k.text] == [
+        'lattes_id'
+    ]
+    assert [k.text for k in mj.findall('./keys_2/key') if k.text] == [
+        'NUMERO-IDENTIFICADOR'
+    ]
+
+
+@pytest.mark.parametrize(
+    'filename',
+    [
+        'ImportBasicArticle.hpl',
+        'ImportBasicBook.hpl',
+        'ImportBasicBookChapter.hpl',
+        'ImportBasicTextInNewspaperMagazine.hpl',
+        'ImportBasicWorkInEvent.hpl',
+    ],
+)
+def test_import_bibliographic_basic_static_contract(filename: str):
+    """Contrato estático das pipelines ImportBasic*."""
+    hpl_path = PROJECT_ROOT / 'pipelines/ProductionData' / filename
+    root = ET.parse(hpl_path).getroot()
+    active = {
+        h.findtext('from')
+        for h in root.findall('./order/hop')
+        if h.findtext('enabled') == 'Y'
+    } | {
+        h.findtext('to')
+        for h in root.findall('./order/hop')
+        if h.findtext('enabled') == 'Y'
+    }
+    transforms = {
+        t.findtext('name'): t
+        for t in root.findall('transform')
+        if t.findtext('name') in active
+    }
+    _assert_xml_has_lattes_id(transforms)
+    merge_joins = [
+        t for t in transforms.values() if t.findtext('type') == 'MergeJoin'
+    ]
+    all_keys = [
+        k.text
+        for mj in merge_joins
+        for k in mj.findall('./keys_1/key') + mj.findall('./keys_2/key')
+        if k.text
+    ]
+    assert 'lattes_id' in all_keys
+    assert 'NUMERO-IDENTIFICADOR' in all_keys
+
+
+@pytest.mark.parametrize(
+    'filename',
+    [
+        'ImportProductionArticle.hpl',
+        'ImportProductionBook.hpl',
+        'ImportProductionBookChapter.hpl',
+    ],
+)
+def test_import_bibliographic_production_static_contract(filename: str):
+    """Contrato estático das pipelines ImportProduction*."""
+    hpl_path = PROJECT_ROOT / 'pipelines/ProductionData' / filename
+    root = ET.parse(hpl_path).getroot()
+    active = {
+        h.findtext('from')
+        for h in root.findall('./order/hop')
+        if h.findtext('enabled') == 'Y'
+    } | {
+        h.findtext('to')
+        for h in root.findall('./order/hop')
+        if h.findtext('enabled') == 'Y'
+    }
+    transforms = {
+        t.findtext('name'): t
+        for t in root.findall('transform')
+        if t.findtext('name') in active
+    }
+    _assert_xml_has_lattes_id(transforms)
+    mj = transforms.get('Merge join')
+    assert mj is not None
+    k1 = [k.text for k in mj.findall('./keys_1/key') if k.text]
+    k2 = [k.text for k in mj.findall('./keys_2/key') if k.text]
+    assert 'NUMERO-IDENTIFICADOR' in k1
+    assert 'lattes_id' in k2

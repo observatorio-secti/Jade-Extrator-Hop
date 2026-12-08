@@ -102,31 +102,6 @@
       <parallel>N</parallel>
       <attributes_hac/>
     </action>
-    <action>
-      <filename>${PROJECT_HOME}/workflows/ProductionData/ImportBaremaProduction.hwf</filename>
-      <params_from_previous>N</params_from_previous>
-      <exec_per_row>N</exec_per_row>
-      <set_logfile>N</set_logfile>
-      <logfile/>
-      <logext/>
-      <add_date>N</add_date>
-      <add_time>N</add_time>
-      <loglevel>Nothing</loglevel>
-      <set_append_logfile>N</set_append_logfile>
-      <create_parent_folder>N</create_parent_folder>
-      <wait_until_finished>Y</wait_until_finished>
-      <parameters>
-        <pass_all_parameters>Y</pass_all_parameters>
-      </parameters>
-      <run_configuration>local</run_configuration>
-      <name>ImportBaremaProduction.hwf</name>
-      <type>WORKFLOW</type>
-      <attributes/>
-      <xloc>96</xloc>
-      <yloc>464</yloc>
-      <parallel>N</parallel>
-      <attributes_hac/>
-    </action>
   </actions>
   <hops>
     <hop>
@@ -149,13 +124,6 @@
       <evaluation>Y</evaluation>
       <unconditional>N</unconditional>
       <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>ImportOtherProductions.hwf</from>
-      <to>ImportBaremaProduction.hwf</to>
-      <evaluation>Y</evaluation>
-      <unconditional>N</unconditional>
-      <enabled>N</enabled>
     </hop>
   </hops>
   <notepads/>

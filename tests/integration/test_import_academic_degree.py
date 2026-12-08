@@ -239,3 +239,40 @@ def test_sample_lattes_xml_batch_idempotency(
     hop_runner(PIPELINE_RELPATH, xml_dir=xml_dir).assert_success()
     second_snapshot = _fetch_graduations(pg_test_db)
     assert second_snapshot == first_snapshot
+
+
+def test_homonyms_and_name_mismatch_join_by_lattes_id(
+    pg_test_db: DatabaseHarness, hop_runner, tmp_path: Path
+):
+    """Homônimos e grafias divergentes associam por lattes_id."""
+    pg_test_db.insert_researcher('1111111111111111', 'Maria Silva')
+    pg_test_db.insert_researcher('2222222222222222', 'Maria Silva')
+    pg_test_db.insert_researcher('3333333333333333', 'João Pedro Álvares')
+
+    xml_dir = tmp_path / 'xml_homonyms'
+    xml_dir.mkdir()
+    _write_lattes_xml(
+        xml_dir,
+        lattes_id='1111111111111111',
+        full_name='Maria Silva',
+        degrees=[('GRADUACAO', 'CONCLUIDO')],
+    )
+    _write_lattes_xml(
+        xml_dir,
+        lattes_id='2222222222222222',
+        full_name='Maria Silva',
+        degrees=[('DOUTORADO', 'CONCLUIDO')],
+    )
+    _write_lattes_xml(
+        xml_dir,
+        lattes_id='3333333333333333',
+        full_name='Joao P. Alvares',
+        degrees=[('MESTRADO', 'CONCLUIDO')],
+    )
+
+    hop_runner(PIPELINE_RELPATH, xml_dir=xml_dir).assert_success()
+    assert _fetch_graduations(pg_test_db) == [
+        ('1111111111111111', 'Maria Silva', 'Graduação'),
+        ('2222222222222222', 'Maria Silva', 'Doutorado'),
+        ('3333333333333333', 'João Pedro Álvares', 'Mestrado'),
+    ]
